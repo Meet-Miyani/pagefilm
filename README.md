@@ -65,7 +65,7 @@ Open your agent in any folder and ask:
 
 It finds an idea, writes the words, builds the film, looks at its own frames, fixes what is weak and hands you an MP4.
 
-**Give it time.** @@TIME@@ Ask for a quick draft if you only want to see the idea.
+**Give it time.** Our 40-second test films took from 20 minutes to a little over two hours each, with a large model. Ask for a quick draft if you only want to see the idea.
 
 If it doesn't pick the kit up by itself, name the skill: `/pagefilm:make-html-film` in Claude Code.
 
@@ -90,7 +90,35 @@ sea-is-salty/
 
 That is all of it: about 2,800 words of guidance and one script. There is no list of styles to pick from, because each film should find its own look.
 
-@@RESULTS@@
+## Films made with Pagefilm
+
+<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/films.jpg" width="900" alt="Frames from four animated films made with Pagefilm: a bus stop sign with a face in the snow, a lighthouse walking on iron legs, a raindrop dissolving rock, and shadows of bus passengers on snow."></p>
+
+A bus stop that wants to catch the last bus, a lighthouse that follows its keeper home, a raindrop eating a mountain, and a night bus seen only from above. Each is 40 seconds of plain HTML, with sound. Nobody chose a style for them.
+
+## Results: does it help?
+
+We gave the same model (Claude Opus 5.6) the same brief twice, once with Pagefilm and once without, each time in an empty folder with no other instructions and no feedback. Three AI judges, two from Anthropic and one from OpenAI, scored the films without knowing which was which. Then a person watched them blind.
+
+| 40-second film | | Judges | First 3 seconds | Easy to follow | The person |
+|---|---|:-:|:-:|:-:|---|
+| Why the sea is salty | **With** | **7.1** | **8.3** | 6.5 | Clear, and could wow, thanks to the 3D and the camera |
+| | Without | 6.5 | 5.3 | **9.0** | Clear, but looks like a normal one |
+| A lighthouse keeper's last night | **With** | **7.8** | **9.0** | 7.5 | Good depth and shadow, but the story was unclear |
+| | Without | 5.6 | 3.3 | **8.5** | A clear story |
+
+<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/results.jpg" width="900" alt="The four test films side by side. Left, made with Pagefilm: a city buried in salt, and a giant shadow hand in the fog. Right, made without: a flat drawing of a river, and a drawn lighthouse keeper beside his lamp."></p>
+
+*Scores are out of 10. "Judges" is the mean of seven marks from three judges.*
+
+**What it is good at:** pictures, openings and explainers.
+
+**What it is not good at yet: short stories without a voice.** It pushes your agent towards unusual ideas, and an unusual idea can be hard to follow. After this test we told it to keep the story simple and to show its frames to a fresh viewer. We then made two more silent stories. The person called the pictures in one of them extraordinary, but still found the stories not clear enough. So we asked for fewer story steps and a stricter check. **That last change has not been tested yet.** If the story matters most, give your film a voice or words on screen, and read the script before the film is built.
+
+Also worth knowing:
+
+- **This is a small test:** four films, one person. AI judges can't hear, so the sound was scored from measurements.
+- **The model matters.** In an earlier test, a smaller model finished in four minutes and made the weakest film of all.
 
 ## How fast it renders
 
@@ -100,7 +128,7 @@ Measured on an Apple M4, 1920x1080 at 30 frames a second, picture and sound:
 |---|:-:|:-:|
 | A 2D canvas test film with 400 moving shapes | 5 min | 1 min 6 s |
 | A flat 2D explainer | 40 s | 11 s |
-| A 3D story in WebGL | 40 s | 29 s |
+| A 3D story in WebGL (the night bus above) | 40 s | 29 s |
 | The film at the top: 3D, soft shadows, depth of field, motion blur | 40 s | 2 min 44 s |
 
 - **Exact.** The script takes over the page's clock, so no frame is dropped or doubled, however slow the drawing is. A film that works out each frame from the time alone gives the same picture every time you render it.
@@ -153,13 +181,13 @@ CSS animations, `requestAnimationFrame`, `element.animate()`, SVG, GSAP, Three.j
 
 **How is it different from Remotion or HyperFrames?** Those are full video frameworks with their own components, players and studios. Pagefilm is three short skills and one script around a plain HTML page. Choose a framework for templates, a visual editor or rendering in the cloud.
 
-**Can it speak?** The sound skill explains how to add a free voice that runs on your own computer. It needs Python, and your agent asks first, because the download is about 350 MB. The test films have music and effects but no voice.
+**Can it speak?** The sound skill explains how to add a free voice that runs on your own computer. It needs Python, and your agent asks first, because the download is about 350 MB. None of our test films has a voice yet, so expect a rough edge there.
 
 **Can it edit footage I filmed?** No, use a video editor for that. A page can play a video clip inside a film.
 
 ## Known limits
 
-@@PLATFORMS@@
+- Made and tested on macOS with Google Chrome.
 - Animated GIFs, an animated SVG used as an image, web workers, a live `AnalyserNode` and other sites' iframes don't follow the film's clock.
 - Agents can't hear. They check sound by measuring it, so listen before you publish.
 
