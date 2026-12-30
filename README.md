@@ -98,7 +98,7 @@ That is all of it: about 2,800 words of guidance and one script. There is no lis
 
 A bus stop that wants to catch the last bus, a lighthouse that follows its keeper home, a raindrop eating a mountain, and a night bus seen only from above. Each is 40 seconds of plain HTML, with sound. Nobody chose a style for them.
 
-**Watch, with sound:** [the bus stop](https://github.com/Meet-Miyani/pagefilm/releases/download/v0.4.0/the-last-night-bus.mp4) (its snow was corrected by hand afterwards) and [the lift film at the top](https://github.com/Meet-Miyani/pagefilm/releases/download/v0.4.0/keep-your-eye-on-the-orange.mp4), 25 MB each.
+**Watch, with sound:** [the bus stop](https://github.com/Meet-Miyani/pagefilm/releases/download/v0.4.0/the-last-night-bus.mp4) (its blurred snow was corrected in a second round) and [the lift film at the top](https://github.com/Meet-Miyani/pagefilm/releases/download/v0.4.0/keep-your-eye-on-the-orange.mp4), 25 MB each.
 
 ## Results: does it help?
 
