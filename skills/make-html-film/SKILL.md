@@ -12,9 +12,11 @@ Don't stop for approvals. Ask only when the answer would change the film and you
 
 ## Find the film
 
-Before any code, write several ideas that differ in what the film *is* (whose eyes, which world, what happens), not in its colours. Beside each, estimate how likely another agent would be to make the same one. Pick a strong one from the unlikely end, as long as someone watching once, on a phone, could say afterwards what happened. If the user gives a reference, work out why it holds people and use that, not its look, unless the look is what they want.
+Before any code, write several ideas that differ in what the film *is* (whose eyes, which world, what happens), not in its colours. Beside each, estimate how likely another agent would be to make the same one. Pick a strong one from the unlikely end.
 
-Then write one page, `film.md`: what the viewer leaves with, the world, the thing that returns or transforms, how light and colour travel from the first frame to the last, and the shots, each with what happens in it and why we watch from there.
+Be strange in how it is shown and simple in what happens. Tell the film in three plain sentences that a child could repeat: who wants what, what gets in the way, what changes. If the idea needs explaining, take another one. If the user gives a reference, work out why it holds people and use that, not its look, unless the look is what they want.
+
+Then write one page, `film.md`: those three sentences, what the viewer leaves with, the world, the thing that returns or transforms, how light and colour travel from the first frame to the last, and the shots, each with what happens in it and why we watch from there.
 
 Words and sound come before pictures, because they set the timing: `write-film-story` for the story or narration, `make-film-sound` for voice, music and effects (the folders beside this one). A film without words still has a rhythm. Decide where it runs and where it breathes.
 
@@ -40,6 +42,7 @@ Watch for these in your own frames:
 - **It looks flat.** Nothing is near, nothing is far, and the light comes from nowhere. In 2D as much as in 3D, light it from somewhere, let distance soften things and speed blur them, and put the focus on what matters.
 - **The camera floats.** A few pixels of drift is not movement. Travel, follow, reveal, take a new point of view, cut. At a cut, put what matters where the eye already is. If a shot feels dead, make something happen in it.
 - **It skips its own turning point.** The moment everything hangs on happens small, too fast, behind something, or between two cuts. Give it the closest view and the most time, and follow it to the end: the hand closing, not the hand reaching.
+- **Only you understand it.** You know what each shot means; the viewer has two seconds. Show the cause before its effect, and whoever does something in the same shot as what it does. When a face reacts, show what it saw. A fact the story hangs on is the biggest thing on the screen, or it is said in words.
 - **It has one tempo.** A shot lasts as long as its beat needs. A new picture takes a second or two to read. Let the moment that matters hold, with the world still alive inside it.
 - **It reuses one drawing.** The same pose, face and angle come back. If there are bodies, give them weight, eyes that arrive before the head does, and hands that are built right, from wrist to thumb, and truly hold things. A person, a place or a number stays itself from shot to shot.
 - **It trails off.** The last frame is worth stopping for too.
@@ -84,6 +87,8 @@ ffmpeg -i out/film.mp4 -vf freezedetect=n=0.001:d=0.4 -f null -            # whe
 ```
 
 Open the sheet it writes. Find the weakest moment, make it better, and look again, until the weakest moment is one you are proud of. Look at ranges too: stills hide sliding feet, sudden pops and dead holds.
+
+While the story can still change, find out whether it can be followed. Make a sheet with one frame a second (`look film.html 0-40:40`) and give it to a fresh agent that knows nothing about the film. Ask what happens and why, and have it list every moment it had to guess. If its answer isn't your three sentences, the film is wrong, not the viewer: fix the first shot where it got lost, then ask a new one. If you can't start another agent, go through the sheet yourself and write down only what each frame shows.
 
 Every app squeezes the film again, and fine grain, snow and dark gradients suffer first. Look at frames from a squeezed copy too, at phone size: `ffmpeg -i out/film.mp4 -vf scale=-2:720 -b:v 1500k out/squeezed.mp4`. If something that matters turns to mush, make it bigger, calmer or brighter.
 
