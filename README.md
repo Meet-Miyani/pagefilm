@@ -10,7 +10,7 @@ No Remotion, no video framework, no AI video generator, no npm packages in your 
 
 [![Release](https://img.shields.io/github/v/release/Meet-Miyani/pagefilm?label=release&color=e07a1f)](https://github.com/Meet-Miyani/pagefilm/releases)
 [![Tests](https://github.com/Meet-Miyani/pagefilm/actions/workflows/tests.yml/badge.svg)](https://github.com/Meet-Miyani/pagefilm/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/github/license/Meet-Miyani/pagefilm?color=52514e)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-52514e)](LICENSE)
 
 <a href="https://github.com/Meet-Miyani/pagefilm/releases/latest"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/pictures/orange.webp" width="800" alt="Giant scissors cut the last cable of a lift (elevator). Inside, a woman's orange stays hanging in the air. Every frame is drawn by code in an HTML page."></a>
 
@@ -192,7 +192,7 @@ CSS animations, `requestAnimationFrame`, `element.animate()`, SVG, GSAP, Three.j
 
 ## Known limits
 
-- Made and tested on macOS with Google Chrome.
+- Our films were made on macOS with Google Chrome. The script's tests also pass on Linux and Windows, but nobody has told us about a whole film made there yet.
 - Animated GIFs, an animated SVG used as an image, web workers, a live `AnalyserNode` and other sites' iframes don't follow the film's clock.
 - Agents can't hear. They check sound by measuring it, so listen before you publish.
 
