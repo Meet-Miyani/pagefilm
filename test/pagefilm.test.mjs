@@ -34,6 +34,7 @@ test('CSS animation, element.animate, transitions and sound follow the clock', (
   const pcm = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), beeps = []
   for (let i = 0, quiet = 0; i < pcm.length; i++) { if (Math.abs(pcm[i]) > .05) { if (!beeps.length || quiet > 9600) beeps.push(i / 48000); quiet = 0 } else quiet++ }
   assert.deepEqual(beeps.map((b) => b.toFixed(2)), ['1.00', '2.00', '3.00'])
+  assert.ok(!readFileSync(mp4).includes('elst'), 'the file has an edit list, which YouTube and Instagram ask not to get')
 }))
 
 test('a canvas film has every frame too', () => filmed('canvas.html', () => {}))

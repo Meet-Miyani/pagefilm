@@ -1,17 +1,18 @@
 <div align="center">
 
-# Pagefilm
+# Pagefilm: animated videos made by your coding agent
 
-**Make animated films with your coding agent. It writes the story, the animation and the sound as one HTML page,<br>and Pagefilm turns that HTML into an MP4 video.**
+**Your agent writes the story, the animation and the sound as one HTML page,<br>and Pagefilm turns that HTML into an MP4 video.**
 
 Agent skills for Claude Code, Codex, Antigravity and other AI coding agents.<br>
-No Remotion, no video framework, no AI video generator, nothing to install with npm.
+For explainers, short films, motion graphics, Shorts and title sequences.<br>
+No Remotion, no video framework, no AI video generator, no npm packages in your project.
 
 [![Release](https://img.shields.io/github/v/release/Meet-Miyani/pagefilm?label=release&color=e07a1f)](https://github.com/Meet-Miyani/pagefilm/releases)
 [![Tests](https://github.com/Meet-Miyani/pagefilm/actions/workflows/tests.yml/badge.svg)](https://github.com/Meet-Miyani/pagefilm/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/Meet-Miyani/pagefilm?color=52514e)](LICENSE)
 
-<a href="https://github.com/Meet-Miyani/pagefilm/releases/latest"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/orange.webp" width="800" alt="Giant scissors cut the last cable of a lift. Inside, a woman's orange stays hanging in the air. Every frame is drawn by code in an HTML page."></a>
+<a href="https://github.com/Meet-Miyani/pagefilm/releases/latest"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/orange.webp" width="800" alt="Giant scissors cut the last cable of a lift (elevator). Inside, a woman's orange stays hanging in the air. Every frame is drawn by code in an HTML page."></a>
 
 *Seven seconds of a 40-second film. Every frame is drawn by code in a web page: just under 1,000 lines, no footage, no 3D software.<br>[Watch the whole film, with sound](https://github.com/Meet-Miyani/pagefilm/releases/latest).*
 
@@ -19,7 +20,13 @@ No Remotion, no video framework, no AI video generator, nothing to install with 
 
 ## Install
 
-You need Node 18 or newer, Google Chrome (or Chromium, Edge, Brave) and ffmpeg.
+You need **Node** 18.14 or newer, **ffmpeg**, and **Google Chrome** (Chromium, Edge or Brave should work too). If one is missing, Pagefilm stops and says which. It never downloads anything by itself.
+
+| | Node and ffmpeg | Chrome |
+|---|---|---|
+| macOS | `brew install node ffmpeg` | `brew install --cask google-chrome` |
+| Windows | `winget install OpenJS.NodeJS.LTS Gyan.FFmpeg` | [google.com/chrome](https://www.google.com/chrome/) |
+| Linux | [nodejs.org](https://nodejs.org/en/download) and `sudo apt install ffmpeg` | [google.com/chrome](https://www.google.com/chrome/) |
 
 **Claude Code**
 
@@ -42,7 +49,7 @@ git clone https://github.com/Meet-Miyani/pagefilm
 agy plugin install ./pagefilm
 ```
 
-**Cursor, Copilot, OpenCode, Gemini CLI and others**
+**Cursor, Copilot, OpenCode, Gemini CLI and others** (this installer needs Node 22.20 or newer)
 
 ```bash
 npx skills add Meet-Miyani/pagefilm -g
@@ -56,7 +63,11 @@ Open your agent in any folder and ask:
 
 > Make a 60-second film about why the sea is salty.
 
-It finds an idea, writes the words, builds the film, looks at its own frames, fixes what is weak and hands you an MP4. If it doesn't pick the kit up by itself, name the skill: `/pagefilm:make-html-film` in Claude Code.
+It finds an idea, writes the words, builds the film, looks at its own frames, fixes what is weak and hands you an MP4.
+
+**Give it time.** @@TIME@@ Ask for a quick draft if you only want to see the idea.
+
+If it doesn't pick the kit up by itself, name the skill: `/pagefilm:make-html-film` in Claude Code.
 
 Each film is one folder you can open, read and change:
 
@@ -75,29 +86,11 @@ sea-is-salty/
 | [`make-html-film`](skills/make-html-film/SKILL.md) | The whole film: the idea, the first three seconds, the shots, building it, looking at it, the finished MP4 |
 | [`write-film-story`](skills/write-film-story/SKILL.md) | The story, the hook and the words, written for the ear and checked against sources |
 | [`make-film-sound`](skills/make-film-sound/SKILL.md) | Voice, word timing, music, effects and balance |
-| [`pagefilm.mjs`](skills/make-html-film/scripts/pagefilm.mjs) | One script with no dependencies that films any web page, frame by frame |
+| [`pagefilm.mjs`](skills/make-html-film/scripts/pagefilm.mjs) | One script with no dependencies that films an HTML page, frame by frame, with its sound |
 
-That is all of it: about 2,350 words of guidance and one script. There is no list of styles to pick from, because each film should find its own look.
+That is all of it: about 2,500 words of guidance and one script. There is no list of styles to pick from, because each film should find its own look.
 
-## Results
-
-Two briefs, each given to the same model (Claude Opus 5.6) once with Pagefilm and once without. The agents worked alone: no feedback, one attempt, and the same short notes about the maker's taste. Two AI judges then scored the films without knowing how they were made.
-
-| Brief, 40 seconds each | With Pagefilm | Without |
-|---|:-:|:-:|
-| Why a lift doesn't fall when its cable snaps | **8.6** / 10 | 7.9 / 10 |
-| The last night bus of the year | **8.7** / 10 | 7.7 / 10 |
-
-<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/results.jpg" width="900" alt="Frames from the four test films. Top row: the lift film made with Pagefilm and the one made without. Bottom row: the night bus film made with Pagefilm and the one made without."></p>
-
-Read these numbers with care:
-
-- **It is a small test** of an early version. Two briefs, one film each, two judges. Both judges put the Pagefilm version first both times.
-- **People may disagree with the judges.** The maker of this kit preferred the Pagefilm film for the lift, and the other one for the bus: beautiful, but the story was harder to follow. The skill now asks for a film someone can follow in one viewing.
-- **The model matters more than the kit.** A smaller model (Claude Sonnet 5.6) with the same kit and the lift brief scored 5.4.
-- **Good films took time.** The four Opus films took between 1 h 25 and 2 h 25 each, made at the same time on one computer. The smaller model stopped after 10 minutes.
-
-The judges saw frames, motion and sound measurements. They could not listen. The film at the top is the lift film with an opening added later; it was not part of this test.
+@@RESULTS@@
 
 ## How fast it renders
 
@@ -107,28 +100,50 @@ Measured on an Apple M4, 1920x1080 at 30 frames a second, picture and sound:
 |---|:-:|:-:|
 | A 2D canvas test film with 400 moving shapes | 5 min | 1 min 6 s |
 | A flat 2D explainer | 40 s | 11 s |
-| A 3D story in WebGL (*Look Up*, bottom left above) | 40 s | 29 s |
+| A 3D story in WebGL | 40 s | 29 s |
 | The film at the top: 3D, soft shadows, depth of field, motion blur | 40 s | 2 min 44 s |
 
 - **Exact.** The script takes over the page's clock, so no frame is dropped or doubled, however slow the drawing is. A film that works out each frame from the time alone gives the same picture every time you render it.
 - **Fast for canvas and WebGL.** A film drawn on one full-size canvas is encoded inside Chrome. Pages with other elements on top are filmed from screenshots by several browsers side by side, which is slower.
 
-## Turn any web page into a video
+## Videos for YouTube, Instagram Reels, Shorts and Reddit
 
-The script works without an agent too:
+| For | Page size | Add | Why |
+|---|---|---|---|
+| YouTube | 1920x1080 | `--scale 2` | A 4K upload. In [one published test](https://www.365i.co.uk/news/2026/10/31/youtube-video-playing-in-240p-upload-fix/), a larger upload got YouTube's better codec at every size |
+| Instagram Reels | 1080x1920 | `--scale 4/3` | Instagram [recommends 2K](https://creators.instagram.com/blog/best-camera-settings-instagram-reels) |
+| YouTube Shorts | 1080x1920 | | YouTube [lists 1080p as the most](https://support.google.com/youtube/answer/10059070), up to 3 minutes |
+| Reddit, X | 1920x1080 | | X [lists 1920x1200 as the most](https://help.x.com/en/using-x/x-videos) on the web. We found no official limit for Reddit posts except 15 minutes |
+
+The file follows [YouTube's](https://support.google.com/youtube/answer/1722171) and [Instagram's](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media) upload rules: H.264 High, 4:2:0, BT.709 colour, 48 kHz AAC sound, ready to stream and with no edit list, at 25 Mbit/s up to 2K and 50 in 4K. We tested more: doubling the bitrate gained 0.2 of 100 points (VMAF) once the clip was squeezed the way a platform would.
+
+For the sharpest Reel, also turn on *Upload at highest quality* in the Instagram app: Profile, Menu, Media quality.
+
+## Turn an HTML page into an MP4 yourself
+
+The script works without an agent too. Download [`pagefilm.mjs`](skills/make-html-film/scripts/pagefilm.mjs), one file, and put it next to your page. It films a page on your computer, not a web address. Save this as `film.html` to try it:
+
+```html
+<!doctype html>
+<head>
+  <meta name="film" content="width=1920 height=1080 fps=30 duration=4">
+  <style>
+    body { margin: 0; background: #10131a }
+    div { width: 200px; height: 200px; margin: 440px 0; border-radius: 50%; background: #ff8a1f; animation: roll 4s ease-in-out }
+    @keyframes roll { to { transform: translateX(1720px) } }
+  </style>
+</head>
+<div></div>
+```
 
 ```bash
+node pagefilm.mjs render film.html        # film.mp4, with sound if the page makes any; --scale 2 for 4K
 node pagefilm.mjs look film.html          # a sheet of twelve frames
 node pagefilm.mjs look film.html 3-5      # the motion between two moments
-node pagefilm.mjs render film.html        # the MP4, with sound; --scale 2 for 4K
 node pagefilm.mjs play film.html          # watch it in a window
 ```
 
-The page needs one line that says how big and how long it is:
-
-```html
-<meta name="film" content="width=1920 height=1080 fps=30 duration=60">
-```
+Run it with no arguments to see every option. The `meta` line sets the size, the speed and the length. Sound is turned up or down to about -14 LUFS.
 
 CSS animations, `requestAnimationFrame`, `element.animate()`, SVG, GSAP, Three.js, Canvas, WebGL, `<video>`, `<audio>` and Web Audio all follow the film's clock.
 
@@ -138,16 +153,14 @@ CSS animations, `requestAnimationFrame`, `element.animate()`, SVG, GSAP, Three.j
 
 **How is it different from Remotion or HyperFrames?** Those are full video frameworks with their own components, players and studios. Pagefilm is three short skills and one script around a plain HTML page. Choose a framework for templates, a visual editor or rendering in the cloud.
 
-**Can it make vertical videos for Shorts, Reels and TikTok?** Yes. Set the size to `width=1080 height=1920`.
-
-**Can it speak?** The sound skill explains how to add a free voice that runs on your own computer. Your agent asks first, because the download is about 350 MB. The test films have music and effects but no voice.
+**Can it speak?** The sound skill explains how to add a free voice that runs on your own computer. It needs Python, and your agent asks first, because the download is about 350 MB. The test films have music and effects but no voice.
 
 **Can it edit footage I filmed?** No, use a video editor for that. A page can play a video clip inside a film.
 
 ## Known limits
 
-- PLATFORMS
-- Animated GIFs, web workers and other sites' iframes don't follow the film's clock.
+@@PLATFORMS@@
+- Animated GIFs, an animated SVG used as an image, web workers, a live `AnalyserNode` and other sites' iframes don't follow the film's clock.
 - Agents can't hear. They check sound by measuring it, so listen before you publish.
 
 ## Contributing

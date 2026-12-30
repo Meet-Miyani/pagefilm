@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Films an HTML page. Needs Node 18+, Chrome (or Chromium, Edge, Brave) and ffmpeg. No packages.
+// Films an HTML page. Needs Node 18.14+, Chrome (or Chromium, Edge, Brave) and ffmpeg. No packages.
 import { spawn, spawnSync } from 'node:child_process'
 import { createReadStream, createWriteStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -14,7 +14,7 @@ const HELP = `pagefilm: film an HTML page
   pagefilm play   film.html           open it in a browser window with sound
 
   -o file          where to write           --from s --to s   only this part (render)
-  --scale 2        4K from 1080p (0.5 for a draft)   --fps n    override the page's rate
+  --scale 2        4K from 1080p, 4/3 for 2K, 0.5 for a draft   --fps n   override the page's rate
   --workers n      browsers side by side   --anyway           keep rendering when the page reports errors
   --jump           go straight to the moments asked for, without drawing the ones before. Only for a page
                    that works out each frame from the time alone and schedules all its sound at the start
@@ -42,7 +42,7 @@ const meta = readFileSync(file, 'utf8').match(/<meta\s+name=["']film["']\s+conte
 const film = Object.fromEntries([...meta.matchAll(/(\w+)\s*=\s*([\d.]+)/g)].map((m) => [m[1], +m[2]]))
 if (!film.width || !film.height || !film.duration) die(`${page} needs <meta name="film" content="width=1920 height=1080 fps=30 duration=60"> in its head.`)
 film.fps = +(opt.fps ?? film.fps ?? 30)
-const scale = +(opt.scale ?? 1)
+const scale = String(opt.scale ?? 1).split('/').map(Number).reduce((a, b) => a / b)
 const frames = Math.round(film.duration * film.fps)
 if (opt.o) mkdirSync(dirname(resolve(opt.o)), { recursive: true })
 
@@ -195,7 +195,7 @@ function clock(film) {
 
   window.__pagefilm = {
     async fast(width, height) {
-      const config = { codec: 'avc1.640034', width, height, framerate: film.fps, bitrate: Math.round(width * height * film.fps * 0.4), hardwareAcceleration: 'prefer-hardware', avc: { format: 'annexb' } }
+      const config = { codec: 'avc1.640034', width, height, framerate: film.fps, bitrate: Math.round(Math.min(width * height * film.fps * 0.4, width * height > 4e6 ? 50e6 : 25e6)), hardwareAcceleration: 'prefer-hardware', avc: { format: 'annexb' } }
       if (width % 2 || height % 2 || !window.VideoEncoder || !(await VideoEncoder.isConfigSupported(config).catch(() => null))?.supported) return false
       flat = new OffscreenCanvas(width, height).getContext('2d', { alpha: false })
       encoder = new VideoEncoder({ output(c) { const d = new Uint8Array(c.byteLength); c.copyTo(d); chunks.push(d) }, error(e) { console.error(`encoder: ${e.message}`) } })
@@ -368,7 +368,7 @@ const stretch = async (w) => {
   const a = first + Math.floor(total * w / n), z = first + Math.floor(total * (w + 1) / n), b = await open(), part = join(tmp, `part${w}.mp4`)
   if (a) await b.to(a - 1)
   await b.shot({ format: 'jpeg' }) // the first picture out of a new browser can differ slightly
-  const p = ff(['-f', 'image2pipe', '-framerate', String(film.fps), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', part], true)
+  const p = ff(['-f', 'image2pipe', '-framerate', String(film.fps), '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-bf', '0', ...(film.width * film.height * scale ** 2 > 4e6 ? ['-maxrate', '50M', '-bufsize', '100M'] : ['-maxrate', '25M', '-bufsize', '50M']), part], true)
   for (let f = a; f < z; f++) {
     await b.to(f)
     stopIfBroken(f)
@@ -416,7 +416,9 @@ try {
     if (+m.input_i > -60) level = `volume=${gain.toFixed(2)}dB,apad=pad_len=240,aresample=192000,alimiter=limit=0.75:level=false,atrim=start=0.005,asetpts=PTS-STARTPTS`
     heard = level ? `sound at about ${(+m.input_i + gain).toFixed(0)} LUFS${+m.input_i + gain < -15 ? ', held down by a few sharp peaks: soften those in the page to reach -14' : ''}` : 'sound, but almost nothing in it'
   }
-  await ff([...picture, ...sound, ...(level ? ['-af', level] : []), ...(only ? ['-ar', '48000', out] : [...(pcm ? ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] : []), '-c:v', 'copy', ...(quick ? ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-bsf:v', `h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1,setts=ts=N/(${film.fps}*TB):duration=1/(${film.fps}*TB)`] : []), '-movflags', '+faststart', out])]).done
+  // YouTube and Instagram ask for no edit list, so the 1024 samples an AAC file starts with are taken off here instead
+  const tune = [level, pcm && !only ? `atrim=start=${1024 / 48000}` : ''].filter(Boolean).join()
+  await ff([...picture, ...sound, ...(tune ? ['-af', tune] : []), ...(only ? ['-ar', '48000', out] : [...(pcm ? ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'] : []), '-c:v', 'copy', ...(quick ? ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-bsf:v', `h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1,setts=ts=N/(${film.fps}*TB):duration=1/(${film.fps}*TB)`] : []), '-movflags', '+faststart', '-use_editlist', '0', out])]).done
   report()
   console.log(only ? `${out}\n${(total / film.fps).toFixed(2)} s, ${heard}` : `${out}\n${(total / film.fps).toFixed(2)} s, ${film.width * scale}x${film.height * scale}, ${film.fps} fps, ${heard}, made in ${Math.round((Date.now() - started) / 1000)} s${quick ? '' : ' (picture by picture; a film on one full-size canvas renders far faster)'}`)
   process.exit(0)

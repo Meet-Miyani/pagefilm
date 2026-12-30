@@ -1,7 +1,7 @@
 ---
 name: make-html-film
 description: Makes animated films and videos as plain HTML pages and films them to MP4 with the installed Chrome and ffmpeg, no framework. Use when someone asks for an animated video, short film, explainer, documentary, Short, Reel, ad, title sequence or motion piece, or wants a web page turned into a video. Not for cutting existing footage, and not for Remotion or HyperFrames projects.
-compatibility: Needs Node 18 or newer, Chrome (or Chromium, Edge, Brave) and ffmpeg.
+compatibility: Needs Node 18.14 or newer, Chrome (or Chromium, Edge, Brave) and ffmpeg.
 ---
 
 # Make an HTML film
@@ -25,6 +25,12 @@ People decide to stay or leave before the story has begun, so build the opening 
 Write several openings that work on the viewer in different ways: something impossible, a danger already under way, something of their own at risk, a belief broken. Build the best three, three seconds each, and look at them side by side without sound, frame 0 at phone size too: it should already say what this is about and that something is wrong. Keep the one that is hardest to scroll past, and let its last frame hand over to the rest of the film.
 
 The strange thing is there in frame 0, and by the third second it has gone further. Strange beats loud: sparks and shaking are not a reason to stay. And the film must deliver what its opening promised.
+
+## Make it for where it will be watched
+
+Choose the shape before the first shot: 1920x1080 for YouTube, 1080x1920 for Reels, Shorts and TikTok. A tall film is composed tall, not cropped from a wide one: stack things, go close, let the camera rise and fall. Keep faces and words out of its top 14%, bottom 35% and outer 6%, where the app puts its buttons and caption. Use 30 or 60 frames a second, not 24: Instagram asks for at least 30.
+
+Finish with `--scale 2` (4K) for YouTube and `--scale 4/3` (2K) for Reels. Shorts take 1080x1920 at most. The rest of the file is already what YouTube and Instagram ask for.
 
 ## Make it a film
 
@@ -78,5 +84,7 @@ ffmpeg -i out/film.mp4 -vf freezedetect=n=0.001:d=0.4 -f null -            # whe
 ```
 
 Open the sheet it writes. Find the weakest moment, make it better, and look again, until the weakest moment is one you are proud of. Look at ranges too: stills hide sliding feet, sudden pops and dead holds.
+
+Every app squeezes the film again, and fine grain, snow and dark gradients suffer first. Look at frames from a squeezed copy too, at phone size: `ffmpeg -i out/film.mp4 -vf scale=-2:720 -b:v 1500k out/squeezed.mp4`. If something that matters turns to mush, make it bigger, calmer or brighter.
 
 Then render, and check the MP4 itself: its length, a sheet of frames, its loudness. Hand over the file and say plainly which moment is weakest and what you could not check.
