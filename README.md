@@ -4,7 +4,7 @@
 
 **Your agent writes the story, the animation and the sound as one HTML page,<br>and Pagefilm turns that HTML into an MP4 video.**
 
-Agent skills for Claude Code, Codex, Antigravity and other AI coding agents.<br>
+Agent skills for Claude Code, Codex, Cursor, Copilot, Gemini CLI, Antigravity and other AI coding agents.<br>
 For explainers, short films, motion graphics, Shorts and title sequences.<br>
 No Remotion, no video framework, no AI video generator, no npm packages in your project.
 
@@ -12,7 +12,7 @@ No Remotion, no video framework, no AI video generator, no npm packages in your 
 [![Tests](https://github.com/Meet-Miyani/pagefilm/actions/workflows/tests.yml/badge.svg)](https://github.com/Meet-Miyani/pagefilm/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/Meet-Miyani/pagefilm?color=52514e)](LICENSE)
 
-<a href="https://github.com/Meet-Miyani/pagefilm/releases/latest"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/orange.webp" width="800" alt="Giant scissors cut the last cable of a lift (elevator). Inside, a woman's orange stays hanging in the air. Every frame is drawn by code in an HTML page."></a>
+<a href="https://github.com/Meet-Miyani/pagefilm/releases/latest"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/pictures/orange.webp" width="800" alt="Giant scissors cut the last cable of a lift (elevator). Inside, a woman's orange stays hanging in the air. Every frame is drawn by code in an HTML page."></a>
 
 *Seven seconds of a 40-second film. Every frame is drawn by code in a web page: just under 1,000 lines, no footage, no 3D software.<br>[Watch the whole film, with sound](https://github.com/Meet-Miyani/pagefilm/releases/latest).*
 
@@ -27,6 +27,14 @@ You need **Node** 18.14 or newer, **ffmpeg**, and **Google Chrome** (Chromium, E
 | macOS | `brew install node ffmpeg` | `brew install --cask google-chrome` |
 | Windows | `winget install OpenJS.NodeJS.LTS Gyan.FFmpeg` | [google.com/chrome](https://www.google.com/chrome/) |
 | Linux | [nodejs.org](https://nodejs.org/en/download) and `sudo apt install ffmpeg` | [google.com/chrome](https://www.google.com/chrome/) |
+
+**Any agent** (Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, Antigravity, Claude Code and more; needs Node 22.20 or newer)
+
+```bash
+npx skills add Meet-Miyani/pagefilm
+```
+
+Or install it as a plugin:
 
 **Claude Code**
 
@@ -47,12 +55,6 @@ codex plugin add pagefilm@pagefilm
 ```bash
 git clone https://github.com/Meet-Miyani/pagefilm
 agy plugin install ./pagefilm
-```
-
-**Cursor, Copilot, OpenCode, Gemini CLI and others** (this installer needs Node 22.20 or newer)
-
-```bash
-npx skills add Meet-Miyani/pagefilm -g
 ```
 
 No installer? Clone this repository and tell your agent: "read `skills/make-html-film/SKILL.md` and follow it".
@@ -92,13 +94,13 @@ That is all of it: about 2,800 words of guidance and one script. There is no lis
 
 ## Films made with Pagefilm
 
-<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/films.jpg" width="900" alt="Frames from four animated films made with Pagefilm: a bus stop sign with a face in the snow, a lighthouse walking on iron legs, a raindrop dissolving rock, and shadows of bus passengers on snow."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/pictures/films.jpg" width="900" alt="Frames from four animated films made with Pagefilm: the safety wheel of a lift, a lighthouse walking on iron legs, a raindrop dissolving rock, and shadows of bus passengers on snow."></p>
 
-A bus stop that wants to catch the last bus, a lighthouse that follows its keeper home, a raindrop eating a mountain, and a night bus seen only from above. Each is 40 seconds of plain HTML, with sound. Nobody chose a style for them.
+The wheel that stops a falling lift, a lighthouse that follows its keeper home, a raindrop eating a mountain, and a night bus seen only from above. Each is 40 seconds of plain HTML, with sound. Nobody chose a style for them.
 
 ## Results: does it help?
 
-We gave the same model (Claude Opus 5.6) the same brief twice, once with Pagefilm and once without, each time in an empty folder with no other instructions and no feedback. Three AI judges, two from Anthropic and one from OpenAI, scored the films without knowing which was which. Then a person watched them blind.
+We gave the same model (Claude Opus 5.6) the same brief twice, once with Pagefilm and once without, each time in an empty folder, with the same practical rules (length, size, no downloads) and no feedback. Three AI judges scored the films without knowing which was which. Then one person, the maker of Pagefilm, watched them blind.
 
 | 40-second film | | Judges | First 3 seconds | Easy to follow | The person |
 |---|---|:-:|:-:|:-:|---|
@@ -107,17 +109,20 @@ We gave the same model (Claude Opus 5.6) the same brief twice, once with Pagefil
 | A lighthouse keeper's last night | **With** | **7.8** | **9.0** | 7.5 | Good depth and shadow, but the story was unclear |
 | | Without | 5.6 | 3.3 | **8.5** | A clear story |
 
-<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/media/results.jpg" width="900" alt="The four test films side by side. Left, made with Pagefilm: a city buried in salt, and a giant shadow hand in the fog. Right, made without: a flat drawing of a river, and a drawn lighthouse keeper beside his lamp."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/pictures/results.jpg" width="900" alt="The four test films side by side. Left, made with Pagefilm: a city buried in salt, and a giant shadow hand in the fog. Right, made without: a flat drawing of a river, and a drawn lighthouse keeper beside his lamp."></p>
 
 *Scores are out of 10. "Judges" is the mean of seven marks from three judges.*
 
-**What it is good at:** pictures, openings and explainers.
+**What it did better, both times:** the first three seconds, and original ideas. The person also praised its pictures.
 
-**What it is not good at yet: short stories without a voice.** It pushes your agent towards unusual ideas, and an unusual idea can be hard to follow. After this test we told it to keep the story simple and to show its frames to a fresh viewer. We then made two more silent stories. The person called the pictures in one of them extraordinary, but still found the stories not clear enough. So we asked for fewer story steps and a stricter check. **That last change has not been tested yet.** If the story matters most, give your film a voice or words on screen, and read the script before the film is built.
+**What it cost:** time. With Pagefilm the films took 58 and 21 minutes, without it 12 and 15.
+
+**What it is not good at yet: short stories without a voice.** Pagefilm pushes your agent towards unusual ideas, and an unusual idea can be hard to follow. After this test we told it to keep the story simple and to show its frames to a fresh viewer. Then we put two more silent stories beside two made with another kit. The person liked the other kit's lighthouse story better, found neither night bus story clear, and called the pictures in ours extraordinary. So we asked for fewer story steps and a stricter check. **That last change has not been tested yet.** If the story matters most, give your film a voice or words on screen, and read the script before the film is built.
 
 Also worth knowing:
 
-- **This is a small test:** four films, one person. AI judges can't hear, so the sound was scored from measurements.
+- **This is a small test.** Four films, and the only person makes Pagefilm. Two judges were the same model that made the films (Claude); the third (GPT) slightly preferred the sea film made without Pagefilm. Judges can't hear, so they scored the sound from measurements.
+- **An earlier, less fair test** also ended with one brief each for the person: Pagefilm's film on why a lift doesn't fall, and the night bus film made without it.
 - **The model matters.** In an earlier test, a smaller model finished in four minutes and made the weakest film of all.
 
 ## How fast it renders
@@ -138,12 +143,12 @@ Measured on an Apple M4, 1920x1080 at 30 frames a second, picture and sound:
 
 | For | Page size | Add | Why |
 |---|---|---|---|
-| YouTube | 1920x1080 | `--scale 2` | A 4K upload. In [one published test](https://www.365i.co.uk/news/2026/10/31/youtube-video-playing-in-240p-upload-fix/), a larger upload got YouTube's better codec at every size |
+| YouTube | 1920x1080 | `--scale 2` | A 4K upload. In [one published test](https://www.365i.co.uk/news/2026/10/31/youtube-video-playing-in-240p-upload-fix/), a larger upload (1440p) got YouTube's better codec at every size, though that is not a rule |
 | Instagram Reels | 1080x1920 | `--scale 4/3` | Instagram [recommends 2K](https://creators.instagram.com/blog/best-camera-settings-instagram-reels) |
 | YouTube Shorts | 1080x1920 | | YouTube [lists 1080p as the most](https://support.google.com/youtube/answer/10059070), up to 3 minutes |
-| Reddit, X | 1920x1080 | | X [lists 1920x1200 as the most](https://help.x.com/en/using-x/x-videos) on the web. We found no official limit for Reddit posts except 15 minutes |
+| Reddit, X | 1920x1080 | | X [lists 1920x1200 as the most](https://help.x.com/en/using-x/x-videos) on the web, and 140 seconds without Premium. We found no official limit for Reddit posts except 15 minutes |
 
-The file follows [YouTube's](https://support.google.com/youtube/answer/1722171) and [Instagram's](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media) upload rules: H.264 High, 4:2:0, BT.709 colour, 48 kHz AAC sound, ready to stream and with no edit list, at 25 Mbit/s up to 2K and 50 in 4K. We tested more: doubling the bitrate gained 0.2 of 100 points (VMAF) once the clip was squeezed the way a platform would.
+The file follows [YouTube's upload advice](https://support.google.com/youtube/answer/1722171) and [Instagram's rules for the picture](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media): H.264 High, 4:2:0, BT.709 colour, 48 kHz AAC sound, ready to stream and with no edit list, at 25 Mbit/s up to 2K and 50 in 4K. We tested more: doubling the bitrate gained 0.2 of 100 points (VMAF) once the clip was squeezed the way a platform would.
 
 For the sharpest Reel, also turn on *Upload at highest quality* in the Instagram app: Profile, Menu, Media quality.
 
@@ -167,7 +172,7 @@ The script works without an agent too. Download [`pagefilm.mjs`](skills/make-htm
 ```bash
 node pagefilm.mjs render film.html        # film.mp4, with sound if the page makes any; --scale 2 for 4K
 node pagefilm.mjs look film.html          # a sheet of twelve frames
-node pagefilm.mjs look film.html 3-5      # the motion between two moments
+node pagefilm.mjs look film.html 1-3      # the motion between two moments
 node pagefilm.mjs play film.html          # watch it in a window
 ```
 
