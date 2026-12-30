@@ -1,0 +1,14 @@
+{
+  "name": "pagefilm",
+  "owner": {
+    "name": "Meet Miyani"
+  },
+  "description": "Pagefilm: animated films from plain HTML pages, made by your coding agent.",
+  "plugins": [
+    {
+      "name": "pagefilm",
+      "source": "./",
+      "description": "Make animated films with your coding agent: story, animation and sound as one plain HTML page, rendered to MP4 with the Chrome and ffmpeg you already have."
+    }
+  ]
+}

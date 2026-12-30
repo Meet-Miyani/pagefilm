@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="film" content="width=320 height=180 fps=30 duration=12">
+<script>
+// Quiet, louder, then exactly as quiet again, with a sharp click each second. The render may turn the film up, but must not ride its volume.
+const a = new AudioContext(), o = new OscillatorNode(a, { frequency: 440 }), g = new GainNode(a, { gain: .05 })
+for (let s = 0; s < 12; s++) { const v = s > 3 && s < 8 ? .15 : .05; g.gain.setValueAtTime(v, s); g.gain.setValueAtTime(.9, s + .5); g.gain.setValueAtTime(v, s + .52) }
+o.connect(g).connect(a.destination); o.start()
+</script>

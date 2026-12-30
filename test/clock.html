@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="film" content="width=640 height=360 fps=30 duration=4">
+<style>body{margin:0;background:#000}div,canvas{position:absolute;left:0;height:20px}div{width:20px;background:#fff}#css{top:40px;animation:go 4s linear forwards}#waapi{top:80px}#late{top:120px;transition:transform 2s linear}@keyframes go{to{transform:translateX(600px)}}</style>
+<canvas id="code" width="640" height="20" style="top:0"></canvas><div id="css"></div><div id="waapi"></div><div id="late"></div>
+<script>
+// Every frame writes its own number as black and white squares, and three kinds of animation must agree with it.
+const c = code.getContext('2d'), sound = new AudioContext()
+requestAnimationFrame(function draw(t) { const f = Math.round(t * 30 / 1000); for (let i = 0; i < 8; i++) { c.fillStyle = (f >> i) & 1 ? '#fff' : '#000'; c.fillRect(i * 40, 0, 40, 20) } requestAnimationFrame(draw) })
+waapi.animate([{ transform: 'none' }, { transform: 'translateX(600px)' }], { duration: 4000, fill: 'forwards' })
+setTimeout(() => { late.style.transform = 'translateX(300px)' }, 1000)
+setInterval(() => { const o = sound.createOscillator(), g = sound.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.5, sound.currentTime); g.gain.linearRampToValueAtTime(0, sound.currentTime + .2); o.connect(g).connect(sound.destination); o.start(); o.stop(sound.currentTime + .2) }, 1000)
+</script>

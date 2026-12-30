@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pagefilm",
+  "version": "0.3.0",
+  "description": "Make animated films with your coding agent: story, animation and sound as one plain HTML page, rendered to MP4 with the Chrome and ffmpeg you already have.",
+  "author": {
+    "name": "Meet Miyani"
+  },
+  "homepage": "https://github.com/Meet-Miyani/pagefilm",
+  "repository": "https://github.com/Meet-Miyani/pagefilm",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "animation",
+    "html-to-video",
+    "html-to-mp4",
+    "explainer-video",
+    "motion-graphics",
+    "ffmpeg",
+    "agent-skills"
+  ]
+}
