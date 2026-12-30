@@ -88,7 +88,7 @@ sea-is-salty/
 | [`make-film-sound`](skills/make-film-sound/SKILL.md) | Voice, word timing, music, effects and balance |
 | [`pagefilm.mjs`](skills/make-html-film/scripts/pagefilm.mjs) | One script with no dependencies that films an HTML page, frame by frame, with its sound |
 
-That is all of it: about 2,500 words of guidance and one script. There is no list of styles to pick from, because each film should find its own look.
+That is all of it: about 2,800 words of guidance and one script. There is no list of styles to pick from, because each film should find its own look.
 
 @@RESULTS@@
 

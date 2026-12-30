@@ -14,7 +14,9 @@ Don't stop for approvals. Ask only when the answer would change the film and you
 
 Before any code, write several ideas that differ in what the film *is* (whose eyes, which world, what happens), not in its colours. Beside each, estimate how likely another agent would be to make the same one. Pick a strong one from the unlikely end.
 
-Be strange in how it is shown and simple in what happens. Tell the film in three plain sentences that a child could repeat: who wants what, what gets in the way, what changes. If the idea needs explaining, take another one. If the user gives a reference, work out why it holds people and use that, not its look, unless the look is what they want.
+Be strange in how it is shown and simple in what happens. Tell the film in three plain sentences that a child could repeat: who wants what, what gets in the way, what changes. If the idea needs explaining, take another one.
+
+Then tell less. One step of story needs eight to ten seconds to be seen, understood and felt, so a 40-second film has room for four or five, not ten. Keep the ones the ending can't do without. In the first ten seconds, let words say what a picture can't: who this is and why today matters. A notice, a sign or one line of voice will do. If the user gives a reference, work out why it holds people and use that, not its look, unless the look is what they want.
 
 Then write one page, `film.md`: those three sentences, what the viewer leaves with, the world, the thing that returns or transforms, how light and colour travel from the first frame to the last, and the shots, each with what happens in it and why we watch from there.
 
@@ -88,7 +90,7 @@ ffmpeg -i out/film.mp4 -vf freezedetect=n=0.001:d=0.4 -f null -            # whe
 
 Open the sheet it writes. Find the weakest moment, make it better, and look again, until the weakest moment is one you are proud of. Look at ranges too: stills hide sliding feet, sudden pops and dead holds.
 
-While the story can still change, find out whether it can be followed. Make a sheet with one frame a second (`look film.html 0-40:40`) and give it to a fresh agent that knows nothing about the film. Ask what happens and why, and have it list every moment it had to guess. If its answer isn't your three sentences, the film is wrong, not the viewer: fix the first shot where it got lost, then ask a new one. If you can't start another agent, go through the sheet yourself and write down only what each frame shows.
+While the story can still change, find out whether it can be followed. Make a sheet with one frame a second (`look film.html 0-40:40`) and give it to a fresh agent that knows nothing about the film. Ask what happens and why, and have it list every moment it had to guess. Go by the number of guesses, not by whether it got the story right: an agent solves puzzles that people scroll past. More than four, or an answer that isn't your three sentences, and the film is wrong, not the viewer. Cut a step or show the missing cause, then ask a new one. If you can't start another agent, go through the sheet yourself and write down only what each frame shows.
 
 Every app squeezes the film again, and fine grain, snow and dark gradients suffer first. Look at frames from a squeezed copy too, at phone size: `ffmpeg -i out/film.mp4 -vf scale=-2:720 -b:v 1500k out/squeezed.mp4`. If something that matters turns to mush, make it bigger, calmer or brighter.
 
