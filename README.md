@@ -94,9 +94,11 @@ That is all of it: about 2,800 words of guidance and one script. There is no lis
 
 ## Films made with Pagefilm
 
-<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/pictures/films.jpg" width="900" alt="Frames from four animated films made with Pagefilm: the safety wheel of a lift, a lighthouse walking on iron legs, a raindrop dissolving rock, and shadows of bus passengers on snow."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Meet-Miyani/pagefilm/pictures/films.jpg" width="900" alt="Frames from four animated films made with Pagefilm: a bus stop sign with a face in the snow, a lighthouse walking on iron legs, a raindrop dissolving rock, and shadows of bus passengers on snow."></p>
 
-The wheel that stops a falling lift, a lighthouse that follows its keeper home, a raindrop eating a mountain, and a night bus seen only from above. Each is 40 seconds of plain HTML, with sound. Nobody chose a style for them.
+A bus stop that wants to catch the last bus, a lighthouse that follows its keeper home, a raindrop eating a mountain, and a night bus seen only from above. Each is 40 seconds of plain HTML, with sound. Nobody chose a style for them.
+
+**Watch, with sound:** [the bus stop](https://github.com/Meet-Miyani/pagefilm/releases/download/v0.4.0/the-last-night-bus.mp4) (its snow was corrected by hand afterwards) and [the lift film at the top](https://github.com/Meet-Miyani/pagefilm/releases/download/v0.4.0/keep-your-eye-on-the-orange.mp4), 25 MB each.
 
 ## Results: does it help?
 
@@ -133,7 +135,7 @@ Measured on an Apple M4, 1920x1080 at 30 frames a second, picture and sound:
 |---|:-:|:-:|
 | A 2D canvas test film with 400 moving shapes | 5 min | 1 min 6 s |
 | A flat 2D explainer | 40 s | 11 s |
-| A 3D story in WebGL (the night bus above) | 40 s | 29 s |
+| A 3D story in WebGL (the night bus from above) | 40 s | 29 s |
 | The film at the top: 3D, soft shadows, depth of field, motion blur | 40 s | 2 min 44 s |
 
 - **Exact.** The script takes over the page's clock, so no frame is dropped or doubled, however slow the drawing is. A film that works out each frame from the time alone gives the same picture every time you render it.
